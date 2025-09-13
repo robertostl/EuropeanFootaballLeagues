@@ -4,12 +4,9 @@ import numpy as np
 import os
 import requests
 
-def mount_drive():
-    from google.colab import drive
-    drive.mount('/content/drive', force_remount=True)
 
-def download_football_data(league_code: str, file_number: str, save_root: str = '/content/drive/My Drive'):
-    csv_url = f"https://www.football-data.co.uk/mmz4281/24{file_number}/{league_code}.csv"
+def download_football_data(league_code: str, file_number: str, save_root: str = '../data/raw/'):
+    csv_url = f"https://www.football-data.co.uk/mmz4281/{file_number}/{league_code}.csv"
     save_path = os.path.join(save_root, league_code, f"{league_code}{file_number}.csv")
 
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
@@ -22,6 +19,7 @@ def download_football_data(league_code: str, file_number: str, save_root: str = 
         return save_path
     else:
         raise Exception(f"Failed to download file. Status code: {response.status_code}")
+        print(save_path)
 
 def load_match_data(file_path: str) -> pd.DataFrame:
     df = pd.read_csv(file_path)
